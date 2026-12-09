@@ -1,0 +1,32 @@
+{
+  "image": "mcr.microsoft.com/vscode/devcontainers/base:ubuntu26.04",
+  "features": {
+    "ghcr.io/devcontainers/features/node:2": {},
+    "ghcr.io/devcontainers-extra/features/starship:1": {},
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1": {}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "biomejs.biome",
+        "charliermarsh.ruff",
+        "detachhead.basedpyright",
+        "esbenp.prettier-vscode",
+        "fill-labs.dependi",
+        "markis.code-coverage",
+        "ms-python.python",
+        "ms-vscode.vscode-typescript-next",
+        "redhat.vscode-yaml",
+        "tamasfe.even-better-toml"
+      ]
+    }
+  },
+  "postCreateCommand": ".devcontainer/postCreate.sh",
+  "remoteEnv": { "UV_LINK_MODE": "copy" },
+  "mounts": [
+    "source=claude-code-config,target=/home/vscode/.claude,type=volume"
+  ],
+  "containerEnv": {
+    "CLAUDE_CONFIG_DIR": "/home/vscode/.claude"
+  }
+}
