@@ -183,12 +183,22 @@
 ### 現状（2026-12-09 時点）
 
 - 要件定義はほぼ完了（本ファイル）。
-- 実装は未着手（Expo・Supabase とも雛形なし）。
+- Expo の雛形を `frontend/` に作成済み（標準テンプレート、Expo SDK 58、expo-router）。Biome 導入・サンプル削除まで完了。
+- Android 実機（Expo Go）で起動と Fast Refresh による反映を確認済み（`npm run tunnel`）。
+- Supabase は未着手。
 
-### 次の作業（候補）
+### 次の作業（順に実施）
 
-- Expo の雛形作成（作成後、CLAUDE.md にディレクトリ構成と起動・テストコマンドを追記する）
-- Supabase のテーブル設計と RLS（世帯・品目・商品・店舗・記録・課金）
+1. ~~**雛形の整理**~~（完了: `frontend/LICENSE`・`frontend/AGENTS.md` を削除、`.env` を管理対象外に、`uv.lock` をコミット対象に、AGENTS.md の内容は CLAUDE.md の「Expo Rules」に統合）
+2. ~~**Biome の導入**~~（完了: ルートの `biome.json` と `.vscode/settings.json`、`npm run lint` / `lint:fix` / `typecheck`。サンプルコードに残る Lint エラーは 3 の片付けで消える）
+3. ~~**サンプル画面の片付け**~~（完了: サンプルを削除し、`src/app/` は `index.tsx` と `_layout.tsx` のみ。`reset-project` スクリプトも削除。Lint・型チェックともエラーなし）
+4. ~~**コミット**~~（完了: 雛形とここまでの変更）
+5. **Supabase のテーブル設計と RLS**（世帯・品目・商品・店舗・記録・課金）
+
+### 補足
+
+- `@expo/ngrok` はコンテナにグローバルインストールしているだけのため、Dev Container を作り直したら `npm install -g @expo/ngrok` を再実行する（`.devcontainer/postCreate.sh` への追記を検討）。
+- 公開前に `app.json` のアプリ名・アプリ ID・スキーム（現在は `frontend`）を変更する。
 
 ### 未決定事項
 

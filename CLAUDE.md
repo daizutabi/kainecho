@@ -16,6 +16,27 @@
   - Package / Env Manager: **uv**
   - Formatter / Linter: **Ruff**（`uv run ruff check` / `uv run ruff format`）
 
+## Commands（Frontend: `frontend/` で実行）
+
+- 実機（Expo Go）で起動: `npm run tunnel`（= `npx expo start --tunnel ngrok`）
+  - Dev Container + WSL2 のため LAN 接続ではなく ngrok トンネルを使う（Expo アカウントへのログイン不要）。
+  - 初回のみ `npm install -g @expo/ngrok` が必要。
+  - 長時間起動し続けるコマンドのため、ユーザーがターミナルで実行する（停止は `Ctrl+C`）。
+- Lint・フォーマット確認: `npm run lint`（= `biome check .`） / 自動修正: `npm run lint:fix`
+  - Biome の設定はリポジトリルートの `biome.json`（対象は `frontend/` と `.vscode/`）。本体は `frontend/node_modules` にあり、VS Code 拡張は `.vscode/settings.json` の `biome.lsp.bin` で参照する。
+- 型チェック: `npm run typecheck`（= `tsc --noEmit`）
+- パッケージ追加: `npx expo install <package>`（npm install ではなくこちらを使い、SDK と互換のあるバージョンを入れる）
+- 依存関係・設定の診断: `npx expo-doctor` / 非互換バージョンの修正: `npx expo install --fix`
+
+## Expo Rules
+
+- **Expo は SDK ごとに破壊的変更がある。記憶に頼らない。** Expo / React Native の API を使う前に、`frontend/package.json` の `expo` のメジャーバージョンを確認し、対応する公式ドキュメント（`https://docs.expo.dev/versions/v<major>.0.0/`）を参照する。索引は `https://docs.expo.dev/llms.txt`。
+- ルーティングは Expo Router を使う。`frontend/src/app/` 内のファイルはすべて画面（ルート）になるため、部品・フック・ユーティリティは `src/app/` の外に置く。
+- `ios/`・`android/` は自動生成される（Continuous Native Generation）。手で作成・編集せず、ネイティブの設定は `app.json` と config plugin で行う。
+- Expo Go には同梱のネイティブモジュールしか含まれない。それ以外のネイティブ依存を追加すると開発用ビルド（EAS Build）が必要になるため、追加前に確認する（Working Rules 3）。
+- サードパーティのライブラリより、Expo 公式のモジュールを優先する。
+- 作業完了前に型チェック（`npx tsc --noEmit`）と Lint を実行する。
+
 ## Domain Rules
 
 - 記録は 1 種類に統一し、`purchased: boolean` で購入 / 値札（見ただけ）を区別する。
